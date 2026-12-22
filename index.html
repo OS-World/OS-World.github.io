@@ -795,9 +795,11 @@
         <script src="https://cdn.jsdelivr.net/npm/moment@2.29.4/moment.min.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-moment@1.0.1/dist/chartjs-adapter-moment.min.js"></script>
         <script>
+          const selfReportedResultsUrl = 'static/data/self_reported_results.xlsx?v=32db27f';
+
           async function createProgressChart() {
             try {
-              const response = await fetch('static/data/self_reported_results.xlsx');
+              const response = await fetch(selfReportedResultsUrl);
               const arrayBuffer = await response.arrayBuffer();
               const data = new Uint8Array(arrayBuffer);
               const workbook = XLSX.read(data, {type: 'array'});
@@ -1129,7 +1131,7 @@
                       
                       try {
                         // Load self-reported results
-                        const response = await fetch('static/data/self_reported_results.xlsx');
+                        const response = await fetch(selfReportedResultsUrl);
                         const arrayBuffer = await response.arrayBuffer();
                         const data = new Uint8Array(arrayBuffer);
                         const workbook = XLSX.read(data, { type: 'array' });
@@ -1213,12 +1215,8 @@
                         const rank = index + 1;
                         const isFirstRank = rank === 1;
                         
-                        // 检查 TrajectoryLink 是否是有效的链接
-                        const isValidLink = row.TrajectoryLink && (
-                          row.TrajectoryLink.startsWith('http://') || 
-                          row.TrajectoryLink.startsWith('https://') ||
-                          row.TrajectoryLink.startsWith('www.')
-                        );
+                        const githubLink = String(row.GitHubLink || '').trim();
+                        const isGitHubRepo = /^https:\/\/github\.com\/[\w-]+\/[\w.-]+\/?$/.test(githubLink);
                         
                         tableHTML += `
                           <tr ${isFirstRank ? 'class="first-rank-row"' : ''}>
@@ -1229,7 +1227,8 @@
                             <td style="word-break:break-word;">
                               ${row.Model || ''}
                               <p class="institution">${row.Institution || ''}</p>
-                              ${row.PaperLink ? `<a class="link" href="${row.PaperLink}" target="_blank">${row.PaperAuthors || 'Link'}</a>` : ''}
+                              ${row.PaperLink ? `<a class="link" href="${row.PaperLink}" target="_blank" rel="noopener noreferrer">${row.PaperAuthors || 'Link'}</a>` : ''}
+                              ${isGitHubRepo ? `<a class="link" href="${githubLink}" target="_blank" rel="noopener noreferrer">[GitHub]</a>` : ''}
                             </td>
                             <td>${row.Score || ''}</td>
                           </tr>
