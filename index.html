@@ -66,6 +66,39 @@
   </style>
 
   <style>
+    #carousel { contain: inline-size; }
+
+    /* index.js duplicates the video cards. Include the last gap in each half. */
+    #carousel .carousel-track-videos {
+      width: max-content;
+      padding-right: 1rem;
+      animation: video-loop 78s linear infinite;
+    }
+
+    @keyframes video-loop {
+      to { transform: translateX(-50%); }
+    }
+
+    #carousel .carousel-item-videos {
+      width: min(400px, calc(100vw - 4.5rem));
+    }
+
+    #carousel .publication-video {
+      width: 100%;
+      height: auto;
+      padding: 0;
+      aspect-ratio: 16 / 9;
+    }
+
+    #carousel:focus-within .carousel-track-videos {
+      animation-play-state: paused !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #carousel { overflow-x: auto; }
+      #carousel .carousel-track-videos { animation: none; }
+    }
+
     .first-rank-star {
       color: gold;
       font-size: 1.2em;
@@ -2323,6 +2356,42 @@
             <br>
             <div id="carousel" class="carousel-container-videos">
               <div class="carousel-track-videos">
+                <div class="carousel-item-videos">
+                  <div class="content">
+                    <div class="publication-video">
+                      <iframe src="https://www.youtube.com/embed/1J7B2-SGV_U?start=301&amp;rel=0"
+                        title="Mengqi Yuan presents OSWorld 2.0 at the Snorkel AI Reading Group" loading="lazy" frameborder="0"
+                        allow="autoplay; encrypted-media; picture-in-picture"
+                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    <h3 class="title is-4"><a href="https://www.youtube.com/watch?v=1J7B2-SGV_U&amp;t=301s"
+                      target="_blank" rel="noopener noreferrer">@Snorkel AI</a></h3>
+                  </div>
+                </div>
+                <div class="carousel-item-videos">
+                  <div class="content">
+                    <div class="publication-video">
+                      <iframe src="https://www.youtube.com/embed/Xl-T1Z550fA?start=663&amp;rel=0"
+                        title="The State of Computer Use Agents with Anthropic, Browser Use and KERNEL" loading="lazy" frameborder="0"
+                        allow="autoplay; encrypted-media; picture-in-picture"
+                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    <h3 class="title is-4"><a href="https://www.youtube.com/watch?v=Xl-T1Z550fA&amp;t=663s"
+                      target="_blank" rel="noopener noreferrer">@Basil Chatha</a></h3>
+                  </div>
+                </div>
+                <div class="carousel-item-videos">
+                  <div class="content">
+                    <div class="publication-video">
+                      <iframe src="https://www.youtube.com/embed/wf2QPobtUqU?start=3435&amp;rel=0"
+                        title="How AI agents read the desktop: the accessibility tree" loading="lazy" frameborder="0"
+                        allow="autoplay; encrypted-media; picture-in-picture"
+                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    <h3 class="title is-4"><a href="https://www.youtube.com/watch?v=wf2QPobtUqU&amp;t=3435s"
+                      target="_blank" rel="noopener noreferrer">@Sriniously</a></h3>
+                  </div>
+                </div>
                 <div class="carousel-item-videos">
                   <div class="content">
                     <div class="publication-video">
